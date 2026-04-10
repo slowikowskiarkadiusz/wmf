@@ -1,11 +1,13 @@
 import { loadRemote } from "@module-federation/enhanced/runtime";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { of, tap } from "rxjs";
 import "./App.css";
 import Counter from "./components/Counter";
 
 const Remote = lazy(() => loadRemote<{ default: React.ComponentType }>("remote/Comp").then((m) => ({ default: m!.mount })));
 export default () => {
+  const [showAngular, setShowAngular] = useState(false);
+
   useEffect(() => {
     of("emit")
       .pipe(tap(() => console.log("I'm RxJs from host")))
@@ -29,9 +31,18 @@ export default () => {
         </div>
       </div>
 
+      <div>
+        <button className="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button mat-primary">ABC</button>
+      </div>
+
+      <button onClick={() => setShowAngular(!showAngular)}>{showAngular ? "HIDE" : "SHOW"} ANGULAR</button>
+
       <Suspense fallback="loading...">
-        <Remote />
-        <app-root></app-root>
+        {showAngular && (
+          <>
+            <Remote /> <app-root></app-root>
+          </>
+        )}
       </Suspense>
     </>
   );

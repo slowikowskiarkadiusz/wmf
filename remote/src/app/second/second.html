@@ -1,0 +1,12 @@
+
+<button matButton="filled" color="secondary" (click)="huj()">SECONDARY</button>
+
+<mat-form-field>
+  <mat-label>Choose a date</mat-label>
+<!-- #docregion toggle -->
+  <input matInput [matDatepicker]="picker">
+  <mat-hint>MM/DD/YYYY</mat-hint>
+  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+<!-- #enddocregion toggle -->
+</mat-form-field>
